@@ -435,6 +435,98 @@ else:
 
 st.divider()
 
+# ==============================
+# ADD NEW TRANSACTION
+# ==============================
+
+st.divider()
+
+st.header("➕ Add New Transaction")
+
+with st.form("add_transaction_form"):
+
+    transaction_date = st.date_input(
+        "Transaction Date"
+    )
+
+    transaction_type = st.selectbox(
+        "Transaction Type",
+        ["Expense", "Income"]
+    )
+
+    if transaction_type == "Expense":
+        category_options = [
+            "Food",
+            "Travel",
+            "Shopping",
+            "Education",
+            "Entertainment",
+            "Bills",
+            "Other"
+        ]
+    else:
+        category_options = [
+            "Salary",
+            "Freelance",
+            "Business",
+            "Other"
+        ]
+
+    category = st.selectbox(
+        "Category",
+        category_options
+    )
+
+    description = st.text_input(
+        "Description"
+    )
+
+    amount = st.number_input(
+        "Amount (₹)",
+        min_value=1.0,
+        step=100.0
+    )
+
+    payment_method = st.selectbox(
+        "Payment Method",
+        ["UPI", "Cash", "Card", "Bank Transfer"]
+    )
+
+    submitted = st.form_submit_button(
+        "Save Transaction"
+    )
+
+    if submitted:
+
+        if not description.strip():
+
+            st.error("Please enter a transaction description.")
+
+        else:
+
+            new_transaction = pd.DataFrame({
+                "transaction_id": [
+                    int(df["transaction_id"].max()) + 1
+                ],
+                "date": [transaction_date],
+                "category": [category],
+                "description": [description],
+                "amount": [amount],
+                "payment_method": [payment_method],
+                "type": [transaction_type]
+            })
+
+            new_transaction.to_csv(
+                file_path,
+                mode="a",
+                header=False,
+                index=False
+            )
+
+            st.success("Transaction added successfully!")
+
+            st.rerun()
+
 st.header("📋 Transaction History")
 
 st.dataframe(

@@ -29,3 +29,7 @@ transaction_id,date,category,description,amount,payment_method,type
 28,2026-03-21,Bills,Electricity bill,750,UPI,Expense
 29,2026-03-24,Travel,Cab ride,300,UPI,Expense
 30,2026-03-27,Food,Cafe,350,Cash,Expense
+31,2026-12-30,Food,expense,100.0,UPI,Expense
+32,2026-12-30,Food,expense,1000.0,UPI,Expense
+33,2026-12-30,Food,expense,1000.0,UPI,Expense
+34,2026-12-30,Food,expense,1234.0,UPI,Expense
